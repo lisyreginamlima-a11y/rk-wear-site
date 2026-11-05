@@ -296,6 +296,18 @@ const products: Product[] = [
     description:
       "Blusa branca leve com barra assimétrica em renda, criada para composições delicadas e versáteis.",
   },
+  {
+    id: 21,
+    name: "Conjunto ÍRIS",
+    category: "Conjuntos",
+    image: "/instagram/conjunto-iris.jpg",
+    tag: "Novidade",
+    colors: [{ name: "Off-white", hex: "#f6f4ee" }],
+    sizes: "Consulte tamanhos",
+    sizeOptions: ["A confirmar"],
+    description:
+      "Conjunto off-white com top estruturado de babados e calça de perna ampla. Consulte a disponibilidade pelo WhatsApp.",
+  },
 ];
 
 export default function Home() {
