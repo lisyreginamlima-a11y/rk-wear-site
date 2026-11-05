@@ -205,7 +205,7 @@ const products: Product[] = [
     id: 14,
     name: "Camisetas Essenciais",
     category: "Blusas",
-    image: "/instagram/camisetas-essenciais-white.png",
+    image: "/instagram/camisetas-essenciais-white.jpg",
     tag: "Destaque do Instagram",
     colors: [
       { name: "Marrom", hex: "#633921" },
@@ -307,6 +307,41 @@ const products: Product[] = [
     sizeOptions: ["A confirmar"],
     description:
       "Conjunto off-white com top estruturado de babados e calça de perna ampla. Consulte a disponibilidade pelo WhatsApp.",
+  },
+  {
+    id: 22,
+    name: "Vestidos em Cores",
+    category: "Vestidos",
+    image: "/instagram/vestidos-variados-white.jpg",
+    tag: "Novidade",
+    colors: [
+      { name: "Marrom", hex: "#80442d" },
+      { name: "Amarelo", hex: "#e8bd27" },
+      { name: "Rosa", hex: "#db7e91" },
+      { name: "Verde-claro", hex: "#b8c9b2" },
+      { name: "Azul-claro", hex: "#a9d0e7" },
+    ],
+    sizes: "Consulte tamanhos",
+    sizeOptions: ["A confirmar"],
+    description:
+      "Seleção de vestidos em tons variados. Consulte pelo WhatsApp os modelos, tamanhos e disponibilidade.",
+  },
+  {
+    id: 23,
+    name: "Conjuntos Fitness em Cores",
+    category: "RK Fitness",
+    image: "/instagram/rk-fitness-cores-white.jpg",
+    tag: "Novidade",
+    colors: [
+      { name: "Oliva", hex: "#899076" },
+      { name: "Rosé", hex: "#b47a70" },
+      { name: "Azul-marinho", hex: "#303541" },
+      { name: "Preto", hex: "#222222" },
+    ],
+    sizes: "Consulte tamanhos",
+    sizeOptions: ["A confirmar"],
+    description:
+      "Conjuntos fitness em uma cartela de cores neutras. Consulte pelo WhatsApp os tamanhos e a disponibilidade.",
   },
 ];
 
