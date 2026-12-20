@@ -626,7 +626,7 @@ button.button {
   border-radius: 50%;
 }
 
-.virtual-fitting {
+.size-section {
   background: #e9e1d6;
 }
 
@@ -1393,7 +1393,7 @@ button.button {
 }
 
 .size-finder {
-  margin-top: 38px;
+  margin-top: 0;
   display: grid;
   grid-template-columns: 0.72fr 1.28fr;
   background: #faf8f4;

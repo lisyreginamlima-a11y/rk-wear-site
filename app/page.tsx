@@ -23,16 +23,6 @@ type CartLine = {
   color: string;
 };
 
-type OutfitOption = {
-  productId: number;
-  label: string;
-  style: string;
-  overlay: string;
-  overlaySide: string;
-  overlayBack: string;
-  colors: { name: string; hex: string }[];
-};
-
 type SizeRecommendation = {
   top: string;
   bottom: string;
@@ -314,129 +304,6 @@ const products: Product[] = [
   },
 ];
 
-const topOptions: OutfitOption[] = [
-  {
-    productId: 13,
-    label: "Manga fluida",
-    style: "flowy",
-    overlay: "/mannequin/garments/top-flowy.png",
-    overlaySide: "/mannequin/garments/top-flowy-side.png",
-    overlayBack: "/mannequin/garments/top-flowy-back.png",
-    colors: [
-      { name: "Azul-marinho", hex: "#17264d" },
-      { name: "Telha", hex: "#bd5d2b" },
-      { name: "Off-white", hex: "#f4f0e8" },
-      { name: "Preto", hex: "#171717" },
-    ],
-  },
-  {
-    productId: 15,
-    label: "Drapeada",
-    style: "draped",
-    overlay: "/mannequin/garments/top-draped.png",
-    overlaySide: "/mannequin/garments/top-draped-side.png",
-    overlayBack: "/mannequin/garments/top-draped-back.png",
-    colors: [
-      { name: "Cacau", hex: "#70402e" },
-      { name: "Vinho", hex: "#722738" },
-      { name: "Off-white", hex: "#f4f0e9" },
-      { name: "Preto", hex: "#151515" },
-    ],
-  },
-  {
-    productId: 20,
-    label: "Renda branca",
-    style: "lace",
-    overlay: "/mannequin/garments/top-lace.png",
-    overlaySide: "/mannequin/garments/top-lace-side.png",
-    overlayBack: "/mannequin/garments/top-lace-back.png",
-    colors: [{ name: "Branco", hex: "#f7f7f4" }],
-  },
-  {
-    productId: 12,
-    label: "Assimétrica",
-    style: "asymmetric",
-    overlay: "/mannequin/garments/top-asymmetric.png",
-    overlaySide: "/mannequin/garments/top-asymmetric-side.png",
-    overlayBack: "/mannequin/garments/top-asymmetric-back.png",
-    colors: [{ name: "Preto", hex: "#111111" }],
-  },
-  {
-    productId: 16,
-    label: "Cropped",
-    style: "cropped",
-    overlay: "/mannequin/garments/top-cropped.png",
-    overlaySide: "/mannequin/garments/top-cropped-side.png",
-    overlayBack: "/mannequin/garments/top-cropped-back.png",
-    colors: [{ name: "Verde-oliva", hex: "#59614f" }],
-  },
-];
-
-const bottomOptions: OutfitOption[] = [
-  {
-    productId: 2,
-    label: "Calça courino",
-    style: "courino",
-    overlay: "/mannequin/garments/bottom-courino.png",
-    overlaySide: "/mannequin/garments/bottom-courino-side.png",
-    overlayBack: "/mannequin/garments/bottom-courino-back.png",
-    colors: [{ name: "Preto", hex: "#111111" }],
-  },
-  {
-    productId: 3,
-    label: "Saia Brisa",
-    style: "skirt",
-    overlay: "/mannequin/garments/bottom-skirt.png",
-    overlaySide: "/mannequin/garments/bottom-skirt-side.png",
-    overlayBack: "/mannequin/garments/bottom-skirt-back.png",
-    colors: [
-      { name: "Marrom", hex: "#684a38" },
-      { name: "Preto", hex: "#171717" },
-      { name: "Off-white", hex: "#f3eee5" },
-      { name: "Vinho", hex: "#702f3a" },
-    ],
-  },
-  {
-    productId: 4,
-    label: "Pantalona xadrez",
-    style: "wide",
-    overlay: "/mannequin/garments/bottom-wide.png",
-    overlaySide: "/mannequin/garments/bottom-wide-side.png",
-    overlayBack: "/mannequin/garments/bottom-wide-back.png",
-    colors: [
-      { name: "Preto", hex: "#1d1d1d" },
-      { name: "Cinza", hex: "#8a837b" },
-    ],
-  },
-  {
-    productId: 18,
-    label: "Short cacau",
-    style: "shorts",
-    overlay: "/mannequin/garments/bottom-shorts.png",
-    overlaySide: "/mannequin/garments/bottom-shorts-side.png",
-    overlayBack: "/mannequin/garments/bottom-shorts-back.png",
-    colors: [{ name: "Cacau", hex: "#8b4f33" }],
-  },
-  {
-    productId: 16,
-    label: "Calça verde",
-    style: "tailored",
-    overlay: "/mannequin/garments/bottom-tailored.png",
-    overlaySide: "/mannequin/garments/bottom-tailored-side.png",
-    overlayBack: "/mannequin/garments/bottom-tailored-back.png",
-    colors: [{ name: "Verde-oliva", hex: "#59614f" }],
-  },
-];
-
-function isLightGarmentColor(hex: string) {
-  const value = hex.replace("#", "");
-  const red = Number.parseInt(value.slice(0, 2), 16);
-  const green = Number.parseInt(value.slice(2, 4), 16);
-  const blue = Number.parseInt(value.slice(4, 6), 16);
-  const luminance = red * 0.299 + green * 0.587 + blue * 0.114;
-  return luminance >= 185;
-}
-
 export default function Home() {
   const [category, setCategory] = useState("Todos");
   const [favorites, setFavorites] = useState<number[]>([]);
@@ -448,10 +315,6 @@ export default function Home() {
   const [detailQuantity, setDetailQuantity] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState("");
-  const [topIndex, setTopIndex] = useState(0);
-  const [bottomIndex, setBottomIndex] = useState(0);
-  const [topColorIndex, setTopColorIndex] = useState(0);
-  const [bottomColorIndex, setBottomColorIndex] = useState(0);
   const [measurements, setMeasurements] = useState({
     bust: "",
     waist: "",
@@ -618,24 +481,11 @@ export default function Home() {
     });
   }
 
-  const selectedTop = topOptions[topIndex];
-  const selectedBottom = bottomOptions[bottomIndex];
-  const selectedTopProduct = products.find(
-    (product) => product.id === selectedTop.productId,
-  );
-  const selectedBottomProduct = products.find(
-    (product) => product.id === selectedBottom.productId,
-  );
-  const topColorIsLight = isLightGarmentColor(selectedTop.colors[topColorIndex].hex);
-  const bottomColorIsLight = isLightGarmentColor(
-    selectedBottom.colors[bottomColorIndex].hex,
-  );
-  const fittingMessage = sizeRecommendation
+  const measurementMessage = sizeRecommendation
     ? encodeURIComponent(
-        `Olá, RK WEAR! Usei o provador do site. Minhas medidas são: busto ${measurements.bust} cm, cintura ${measurements.waist} cm, quadril ${measurements.hips} cm e altura ${measurements.height} cm. A estimativa foi ${sizeRecommendation.top} para parte de cima e ${sizeRecommendation.bottom} para parte de baixo. Pode confirmar o tamanho das peças?`,
+        `Olá, RK WEAR! Gostaria de confirmar minha estimativa de tamanho. Minhas medidas são: busto ${measurements.bust} cm, cintura ${measurements.waist} cm, quadril ${measurements.hips} cm e altura ${measurements.height} cm. A estimativa foi ${sizeRecommendation.top} para parte de cima e ${sizeRecommendation.bottom} para parte de baixo.`,
       )
     : "";
-
   return (
     <main id="inicio">
       <div className="announcement">
@@ -664,8 +514,8 @@ export default function Home() {
           <a href="#colecao" onClick={() => setMenuOpen(false)}>
             Coleção
           </a>
-          <a href="#provador" onClick={() => setMenuOpen(false)}>
-            Provador
+          <a href="#medidas" onClick={() => setMenuOpen(false)}>
+            Medidas
           </a>
           <a href="#manifesto" onClick={() => setMenuOpen(false)}>
             A marca
@@ -826,185 +676,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="virtual-fitting section" id="provador">
-        <div className="section-heading fitting-heading">
-          <div>
-            <p className="eyebrow">Provador de looks RK</p>
-            <h2>Escolha. Combine. Experimente.</h2>
-          </div>
-          <p>
-            Combine blusas e partes de baixo do catálogo em um manequim frontal,
-            com as roupas encaixadas rente ao corpo.
-          </p>
-        </div>
-
-        <div className="fitting-studio">
-          <div className="mannequin-panel">
-            <div className="mannequin-stage" aria-label="Manequim frontal com o look escolhido">
-              <div className="mannequin-shadow" />
-              <div
-                className="mannequin-visual view-front"
-                style={
-                  {
-                    "--top-color": selectedTop.colors[topColorIndex].hex,
-                    "--bottom-color": selectedBottom.colors[bottomColorIndex].hex,
-                  } as React.CSSProperties
-                }
-              >
-                <img
-                  className="mannequin-model"
-                  src="/mannequin/rk-mannequin-front.png"
-                  alt="Manequim técnico 3D com malha cinza"
-                  draggable="false"
-                />
-                <div className={`garment-layer garment-top garment-top-${selectedTop.style}`}>
-                  <img
-                    src={selectedTop.overlay}
-                    alt=""
-                    draggable="false"
-                    style={{
-                      filter: topColorIsLight
-                        ? "grayscale(1) brightness(2.2) contrast(0.62)"
-                        : "none",
-                    }}
-                  />
-                  <span
-                    className="garment-tint"
-                    style={
-                      {
-                        "--garment-color": selectedTop.colors[topColorIndex].hex,
-                        "--garment-mask": `url(${selectedTop.overlay})`,
-                        "--garment-opacity": topColorIsLight ? 0.86 : 0.68,
-                        "--garment-blend": topColorIsLight ? "normal" : "color",
-                      } as React.CSSProperties
-                    }
-                  />
-                </div>
-                <div className={`garment-layer garment-bottom garment-bottom-${selectedBottom.style}`}>
-                  <img
-                    src={selectedBottom.overlay}
-                    alt=""
-                    draggable="false"
-                    style={{
-                      filter: bottomColorIsLight
-                        ? "grayscale(1) brightness(2.2) contrast(0.62)"
-                        : "none",
-                    }}
-                  />
-                  <span
-                    className="garment-tint"
-                    style={
-                      {
-                        "--garment-color": selectedBottom.colors[bottomColorIndex].hex,
-                        "--garment-mask": `url(${selectedBottom.overlay})`,
-                        "--garment-opacity": bottomColorIsLight ? 0.86 : 0.68,
-                        "--garment-blend": bottomColorIsLight ? "normal" : "color",
-                      } as React.CSSProperties
-                    }
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="selected-look">
-              <span>Seu look</span>
-              <strong>{selectedTop.label} + {selectedBottom.label}</strong>
-            </div>
-          </div>
-
-          <div className="outfit-controls">
-            <div className="outfit-group">
-              <div className="outfit-group-title">
-                <span>01</span>
-                <div>
-                  <p>Escolha a parte de cima</p>
-                  <strong>{selectedTop.label}</strong>
-                </div>
-              </div>
-              <div className="outfit-options">
-                {topOptions.map((option, index) => (
-                  <button
-                    key={option.label}
-                    className={topIndex === index ? "active" : ""}
-                    onClick={() => {
-                      setTopIndex(index);
-                      setTopColorIndex(0);
-                    }}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              <div className="fitting-swatches" aria-label="Cor da parte de cima">
-                {selectedTop.colors.map((color, index) => (
-                  <button
-                    key={color.name}
-                    className={topColorIndex === index ? "active" : ""}
-                    style={{ backgroundColor: color.hex }}
-                    onClick={() => setTopColorIndex(index)}
-                    aria-label={`Parte de cima na cor ${color.name}`}
-                    title={color.name}
-                  />
-                ))}
-                <span>{selectedTop.colors[topColorIndex].name}</span>
-              </div>
-            </div>
-
-            <div className="outfit-group">
-              <div className="outfit-group-title">
-                <span>02</span>
-                <div>
-                  <p>Escolha a parte de baixo</p>
-                  <strong>{selectedBottom.label}</strong>
-                </div>
-              </div>
-              <div className="outfit-options">
-                {bottomOptions.map((option, index) => (
-                  <button
-                    key={option.label}
-                    className={bottomIndex === index ? "active" : ""}
-                    onClick={() => {
-                      setBottomIndex(index);
-                      setBottomColorIndex(0);
-                    }}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              <div className="fitting-swatches" aria-label="Cor da parte de baixo">
-                {selectedBottom.colors.map((color, index) => (
-                  <button
-                    key={color.name}
-                    className={bottomColorIndex === index ? "active" : ""}
-                    style={{ backgroundColor: color.hex }}
-                    onClick={() => setBottomColorIndex(index)}
-                    aria-label={`Parte de baixo na cor ${color.name}`}
-                    title={color.name}
-                  />
-                ))}
-                <span>{selectedBottom.colors[bottomColorIndex].name}</span>
-              </div>
-            </div>
-
-            <div className="look-actions">
-              {selectedTopProduct && (
-                <button className="button button-dark" onClick={() => openProduct(selectedTopProduct)}>
-                  Ver parte de cima
-                </button>
-              )}
-              {selectedBottomProduct && (
-                <button className="button button-outline" onClick={() => openProduct(selectedBottomProduct)}>
-                  Ver parte de baixo
-                </button>
-              )}
-            </div>
-            <p className="fitting-catalog-note">
-              A simulação ajuda a visualizar a combinação. Confirme cores,
-              disponibilidade e venda separada nos detalhes de cada peça.
-            </p>
-          </div>
-        </div>
-
+      <section className="size-section section" id="medidas">
         <div className="size-finder">
           <div className="size-finder-intro">
             <p className="eyebrow">Descubra seu tamanho</p>
@@ -1067,7 +739,7 @@ export default function Home() {
                 <p>{sizeRecommendation.length}</p>
                 <a
                   className="text-link"
-                  href={`https://wa.me/5511953836092?text=${fittingMessage}`}
+                  href={`https://wa.me/5511953836092?text=${measurementMessage}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -1170,7 +842,7 @@ export default function Home() {
             <small>Perfil oficial</small>
           </article>
           <article>
-            <span>PROVADOR</span>
+            <span>MEDIDAS</span>
             <p>
               Acompanhe caimento, detalhes e combinações antes de escolher a sua
               próxima peça.
@@ -1205,7 +877,7 @@ export default function Home() {
         </div>
         <div className="service-copy">
           <p className="eyebrow">Atendimento particular</p>
-          <h2>Seu provador, onde você estiver.</h2>
+          <h2>Seu estilo, onde você estiver.</h2>
           <p>
             Conte para nossa consultora o que você procura. Ajudamos com
             medidas, combinações e escolhas para cada momento.
